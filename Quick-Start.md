@@ -1,4 +1,5 @@
 #Quick Start Example
+Here is a simple example for generating an Illumina Mate-Pair library, checking the alignment against your reference genome, and then converting the output alignment file to fastq format for use in most other tools.
 
 ##Prerequisits
 1. Download and install samtools: [[http://samtools.sourceforge.net/]] and add executable to your `$PATH`

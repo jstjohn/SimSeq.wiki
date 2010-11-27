@@ -1,12 +1,12 @@
 #Quick Start Example
 
 ##Prerequisits
-1. Download and install samtools: [[http://samtools.sourceforge.net/]] and add executable to your $PATH
+1. Download and install samtools: [[http://samtools.sourceforge.net/]] and add executable to your `$PATH`
 2. Download latest Picard jar file: [[http://sourceforge.net/projects/picard/files/]], and extract .jar files somewhere that makes sense like `$HOME/jars/`, for the rest of this I will assume that all jar files are located in `$HOME/jars/`
 
 ##Generate and check simulated reads
 1. Download SimSeq.jar, error_profile.txt, and AlligatorMito.fa
-2. put SImSeq.jar in your jar directory ($HOME/jars/ or something) and put error_profile.txt and AlligatorMito.fa in a folder where you want to work
+2. put SImSeq.jar in your jar directory (`$HOME/jars/`) and put error_profile.txt and AlligatorMito.fa in a folder where you want to work
 3. Generate the simulated reads:  ` java -jar -Xmx2048m $HOME/jars/SimSeq.jar -1 100 -2 100 -e error_profile.txt --insert_size 3000 --insert_stdev 300 --mate_pair --mate_frag 500 --mate_frag_stdev 50 --mate_pulldown_error_p 0.3 --read_number 10000 --read_prefix AMito_ --reference AlligatorMito.fa --duplicate_probability 0.01 --out out.sam `
 4. Convert sam output to bam: `samtools view -bS -T AlligatorMito.fa -t AlligatorMito.size  -o out.bam out.sam`
 5. Sort the bam file: `samtools sort out.bam out.sorted`
